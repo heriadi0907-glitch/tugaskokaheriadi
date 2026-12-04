@@ -4,10 +4,11 @@ import FtthSchematicStage, {
   DeckTabId,
   SCHEMATIC_NODE_ORDER,
 } from './components/FtthSchematicStage';
+import HeroSection from './components/HeroSection';
 import InteractiveReferenceDeck, {
   MaterSubTabId,
 } from './components/InteractiveReferenceDeck';
-import Navbar, { AppViewId } from './components/Navbar';
+import Navbar from './components/Navbar';
 import RealisticFtthSimulator from './components/RealisticFtthSimulator';
 import { STUDENT_PRESETS, StudentScenarioPreset } from './data/ftthData';
 import {
@@ -36,54 +37,26 @@ const DEFAULT_INPUT: LinkBudgetInput = {
   faultScenario: 'normal',
 };
 
-const MYSTERY_CASES: Array<Partial<RealisticSimState>> = [
-  {
-    distCableCut: true,
-    odpConnectorDirty: false,
-    dropCableBent: false,
-    patchcordPlugged: true,
-    testPoint: 'ont-in',
-  },
-  {
-    distCableCut: false,
-    odpConnectorDirty: true,
-    dropCableBent: false,
-    patchcordPlugged: true,
-    testPoint: 'ont-in',
-  },
-  {
-    distCableCut: false,
-    odpConnectorDirty: false,
-    dropCableBent: true,
-    patchcordPlugged: true,
-    testPoint: 'ont-in',
-  },
-  {
-    distCableCut: false,
-    odpConnectorDirty: false,
-    dropCableBent: false,
-    patchcordPlugged: false,
-    testPoint: 'ont-in',
-  },
-];
-
 export default function App() {
-  const [activeView, setActiveView] = useState<AppViewId>('nyata');
-  const [lastActiveSim, setLastActiveSim] = useState<'nyata' | 'skema'>('nyata');
+  const [lastActiveSim, setLastActiveSim] = useState<'skema' | 'nyata'>('skema');
   const [materiTab, setMateriTab] = useState<MaterSubTabId>('components');
 
-  // Realistic Field Simulator state
-  const [realisticState, setRealisticState] = useState<RealisticSimState>(
-    DEFAULT_REALISTIC_SIM_STATE
-  );
-  const [mysteryIdx, setMysteryIdx] = useState<number>(0);
-
-  // Schematic 1-8 Learning Board state
+  // Topology 1-8 state
   const [selectedNodeId, setSelectedNodeId] = useState<string>('olt');
   const [activePresetId, setActivePresetId] = useState<string>(STUDENT_PRESETS[0].id);
   const [linkInput, setLinkInput] = useState<LinkBudgetInput>(DEFAULT_INPUT);
   const [deckTab, setDeckTab] = useState<DeckTabId>('inspector');
   const [isTracing, setIsTracing] = useState<boolean>(false);
+
+  // Realistic Field Simulator state
+  const [realisticState, setRealisticState] = useState<RealisticSimState>(
+    DEFAULT_REALISTIC_SIM_STATE
+  );
+
+  const schematicResult = useMemo(
+    () => calculateLinkBudget(linkInput),
+    [linkInput]
+  );
 
   const realisticEval = useMemo(
     () => evaluateRealisticSim(realisticState),
@@ -113,11 +86,6 @@ export default function App() {
     [effectiveGraphInput]
   );
 
-  const schematicResult = useMemo(
-    () => calculateLinkBudget(linkInput),
-    [linkInput]
-  );
-
   useEffect(() => {
     if (!isTracing) return;
     const timer = window.setInterval(() => {
@@ -133,31 +101,6 @@ export default function App() {
     }, 1250);
     return () => window.clearInterval(timer);
   }, [isTracing]);
-
-  const handleUpdateRealistic = (patch: Partial<RealisticSimState>) => {
-    setLastActiveSim('nyata');
-    setRealisticState((prev) => ({ ...prev, ...patch }));
-  };
-
-  const handleResetRealistic = () => {
-    setLastActiveSim('nyata');
-    setRealisticState(DEFAULT_REALISTIC_SIM_STATE);
-  };
-
-  const handleTriggerMysteryFault = () => {
-    setActiveView('nyata');
-    setLastActiveSim('nyata');
-    const nextIdx = (mysteryIdx + 1) % MYSTERY_CASES.length;
-    setMysteryIdx(nextIdx);
-    const chosen = MYSTERY_CASES[mysteryIdx];
-    setRealisticState((prev) => ({
-      ...prev,
-      odcDoorOpen: true,
-      odpDoorOpen: true,
-      ...chosen,
-    }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const handleApplyPreset = (preset: StudentScenarioPreset) => {
     setLastActiveSim('skema');
@@ -224,75 +167,80 @@ export default function App() {
     setDeckTab('inspector');
   };
 
-  const handleSelectView = (view: AppViewId) => {
-    if (view === 'nyata') setLastActiveSim('nyata');
-    if (view === 'skema') setLastActiveSim('skema');
-    if (view !== 'skema') setIsTracing(false);
-    setActiveView(view);
+  const handleUpdateRealistic = (patch: Partial<RealisticSimState>) => {
+    setLastActiveSim('nyata');
+    setRealisticState((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleResetRealistic = () => {
+    setLastActiveSim('nyata');
+    setRealisticState(DEFAULT_REALISTIC_SIM_STATE);
+  };
+
+  const scrollToTopologyAndStart = () => {
+    const el = document.getElementById('topologi');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setLastActiveSim('skema');
+    setDeckTab('inspector');
+    setSelectedNodeId('olt');
+    setIsTracing(true);
+  };
+
+  const scrollToSimulator = () => {
+    const el = document.getElementById('simulasi-nyata');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <Navbar
-        activeView={activeView}
-        onSelectView={handleSelectView}
-        onStartMysteryFault={handleTriggerMysteryFault}
-      />
+      <Navbar onStartTopology={scrollToTopologyAndStart} />
 
       <main className="flex-1">
-        <div className="bg-sky-50/90 border-b border-sky-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-sky-900">
-              Dibuat oleh Heriadi{' '}
-              <span aria-hidden="true" className="mx-1 text-sky-400">·</span>{' '}
-              XI TKJ 3{' '}
-              <span aria-hidden="true" className="mx-1 text-sky-400">·</span>{' '}
-              Koka TKJ Pak Yaya
-            </span>
-            <span className="text-slate-600">
-              Proyek Praktik Jaringan Fiber Optik (FTTH)
-            </span>
-          </div>
-        </div>
+        <HeroSection
+          onStartTopology={scrollToTopologyAndStart}
+          onJumpToSimulator={scrollToSimulator}
+        />
 
-        {activeView === 'nyata' && (
-          <RealisticFtthSimulator
-            simState={realisticState}
-            onUpdateSim={handleUpdateRealistic}
-            onResetSim={handleResetRealistic}
-          />
-        )}
+        <FtthSchematicStage
+          selectedNodeId={selectedNodeId}
+          onSelectNode={handleSelectNode}
+          activePresetId={activePresetId}
+          onApplyPreset={handleApplyPreset}
+          linkInput={linkInput}
+          onChangeInput={handlePatchInput}
+          onResetAll={handleResetSchematic}
+          linkResult={schematicResult}
+          deckTab={deckTab}
+          onChangeDeckTab={setDeckTab}
+          isTracing={isTracing}
+          onToggleTrace={handleToggleTrace}
+          onStepForward={handleStepForward}
+        />
 
-        {activeView === 'skema' && (
-          <FtthSchematicStage
-            selectedNodeId={selectedNodeId}
-            onSelectNode={handleSelectNode}
-            activePresetId={activePresetId}
-            onApplyPreset={handleApplyPreset}
-            linkInput={linkInput}
-            onChangeInput={handlePatchInput}
-            onResetAll={handleResetSchematic}
-            linkResult={schematicResult}
-            deckTab={deckTab}
-            onChangeDeckTab={setDeckTab}
-            isTracing={isTracing}
-            onToggleTrace={handleToggleTrace}
-            onStepForward={handleStepForward}
-          />
-        )}
+        <RealisticFtthSimulator
+          simState={realisticState}
+          onUpdateSim={handleUpdateRealistic}
+          onResetSim={handleResetRealistic}
+        />
 
-        {(activeView === 'grafik' || activeView === 'materi') && (
-          <InteractiveReferenceDeck
-            viewMode={activeView}
-            materiTab={materiTab}
-            onChangeMateriTab={setMateriTab}
-            linkInput={effectiveGraphInput}
-            linkResult={effectiveGraphResult}
-          />
-        )}
+        <InteractiveReferenceDeck
+          viewMode="grafik"
+          materiTab={materiTab}
+          onChangeMateriTab={setMateriTab}
+          linkInput={effectiveGraphInput}
+          linkResult={effectiveGraphResult}
+        />
+
+        <InteractiveReferenceDeck
+          viewMode="materi"
+          materiTab={materiTab}
+          onChangeMateriTab={setMateriTab}
+          linkInput={effectiveGraphInput}
+          linkResult={effectiveGraphResult}
+        />
       </main>
 
-      <Footer onSelectView={handleSelectView} />
+      <Footer />
     </div>
   );
 }

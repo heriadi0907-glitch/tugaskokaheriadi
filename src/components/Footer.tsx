@@ -1,22 +1,18 @@
-import { AppViewId } from './Navbar';
-
-interface FooterProps {
-  onSelectView: (view: AppViewId) => void;
-}
-
-export default function Footer({ onSelectView }: FooterProps) {
-  const goTo = (view: AppViewId) => {
-    onSelectView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+export default function Footer() {
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
     <footer className="bg-slate-900 text-slate-300 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="font-display text-base font-bold text-white">Belajar FTTH</div>
+          <div className="font-display text-base font-bold text-white">OptiSkema FTTH</div>
           <p className="text-xs text-slate-400 mt-0.5">
-            Media belajar interaktif jaringan Fiber To The Home untuk siswa SMK TJKT
+            Skema topologi interaktif Fiber To The Home (FTTH)
           </p>
           <p className="text-xs text-slate-300 mt-1">
             Dibuat oleh Heriadi <span aria-hidden="true" className="mx-1 text-slate-500">·</span> XI TKJ 3 <span aria-hidden="true" className="mx-1 text-slate-500">·</span> Koka TKJ Pak Yaya
@@ -24,34 +20,56 @@ export default function Footer({ onSelectView }: FooterProps) {
         </div>
 
         <nav aria-label="Tautan footer" className="flex flex-wrap items-center gap-6 text-xs text-slate-300">
-          <button
-            type="button"
-            onClick={() => goTo('nyata')}
-            className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+          <a
+            href="#beranda"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('beranda');
+            }}
+            className="hover:text-white hover:underline underline-offset-4"
+          >
+            Beranda
+          </a>
+          <a
+            href="#topologi"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('topologi');
+            }}
+            className="hover:text-white hover:underline underline-offset-4"
+          >
+            Topologi
+          </a>
+          <a
+            href="#simulasi-nyata"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('simulasi-nyata');
+            }}
+            className="hover:text-white hover:underline underline-offset-4"
           >
             Simulasi Nyata
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo('skema')}
-            className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
-          >
-            Skema Alur
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo('grafik')}
-            className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+          </a>
+          <a
+            href="#grafik-sinyal"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('grafik-sinyal');
+            }}
+            className="hover:text-white hover:underline underline-offset-4"
           >
             Grafik Sinyal
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo('materi')}
-            className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+          </a>
+          <a
+            href="#perangkat"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('perangkat');
+            }}
+            className="hover:text-white hover:underline underline-offset-4"
           >
-            Alat &amp; Diagnosa
-          </button>
+            Perangkat
+          </a>
         </nav>
       </div>
     </footer>

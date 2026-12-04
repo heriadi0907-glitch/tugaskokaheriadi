@@ -241,21 +241,26 @@ export default function InteractiveReferenceDeck({
         };
 
   return (
-    <section id="analisis" className="py-8 lg:py-10 bg-slate-50">
+    <section
+      id={viewMode === 'grafik' ? 'grafik-sinyal' : 'perangkat'}
+      className={`py-10 lg:py-12 scroll-mt-20 ${
+        viewMode === 'grafik' ? 'bg-slate-50 border-b border-slate-200' : 'bg-white'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
           <div>
             <p className="text-xs font-medium text-sky-700 mb-1">
               {viewMode === 'grafik' ? 'Analisis Kekuatan Cahaya' : 'Referensi Perangkat & Uji Masalah'}
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {viewMode === 'grafik'
-                ? 'Grafik Penurunan Sinyal & Perhitungan Redaman'
-                : 'Kenali Alat FTTH & Latihan Diagnosa'}
-            </h1>
+                ? '03. Grafik Penurunan Sinyal & Redaman'
+                : '04. Mengenal Perangkat FTTH & Diagnosa'}
+            </h2>
             <p className="text-sm text-slate-600 mt-1">
               {viewMode === 'grafik'
-                ? 'Menampilkan grafik penurunan daya cahaya dari hasil simulasi yang sedang Anda aktifkan.'
+                ? 'Menampilkan grafik penurunan daya cahaya dari hasil topologi dan simulasi di atas.'
                 : 'Pelajari fungsi fisik tiap perangkat dan latih cara membaca gejala lampu modem.'}
             </p>
           </div>
@@ -344,7 +349,7 @@ export default function InteractiveReferenceDeck({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5">
+              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <h3 className="font-display text-base font-semibold text-slate-900">
@@ -414,7 +419,7 @@ export default function InteractiveReferenceDeck({
                 </svg>
               </div>
 
-              <div className="lg:col-span-5 border border-slate-200 rounded-xl overflow-hidden">
+              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">

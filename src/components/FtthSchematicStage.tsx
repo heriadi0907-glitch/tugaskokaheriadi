@@ -101,20 +101,20 @@ export default function FtthSchematicStage({
       : 'Sinyal Terputus (LOS)';
 
   return (
-    <section id="skema" className="py-6 lg:py-8 bg-slate-50 border-b border-slate-200">
+    <section id="topologi" className="py-10 lg:py-12 bg-slate-50 border-b border-slate-200 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Friendly Intro & Step-by-Step Controls */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
           <div>
             <p className="text-xs font-medium text-sky-700 mb-0.5">
-              Materi Praktik Jaringan Fiber Optik (TJKT SMK)
+              Topologi End-to-End · Jaringan Akses Fiber Optik
             </p>
-            <h1
+            <h2
               className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              Alur Perjalanan Internet Fiber ke Rumah (FTTH)
-            </h1>
+              01. Skema Topologi 8 Titik FTTH (OLT ke ONT)
+            </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

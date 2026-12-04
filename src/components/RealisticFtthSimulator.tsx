@@ -48,17 +48,18 @@ export default function RealisticFtthSimulator({
     <section
       id="simulasi-nyata"
       aria-label="Simulasi praktik lapangan FTTH tampilan nyata"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10"
+      className="bg-white border-b border-slate-200 py-10 lg:py-12 scroll-mt-20"
     >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
         <div>
           <p className="text-xs font-medium text-sky-700 mb-1">
             Praktik Lapangan Virtual · Alat Ukur OPM &amp; Kondisi Fisik Perangkat
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Simulasi Lapangan FTTH (Tampilan Nyata)
-          </h1>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            02. Simulasi Fisik Lapangan &amp; Pengukuran OPM
+          </h2>
           <p className="text-sm text-slate-600 mt-1">
             Klik titik ukur di gedung ISP, lemari ODC, tiang ODP, roset, atau modem untuk mengecek sinyal pakai OPM.
           </p>
@@ -919,6 +920,7 @@ export default function RealisticFtthSimulator({
             </div>
           </div>
         </aside>
+      </div>
       </div>
     </section>
   );

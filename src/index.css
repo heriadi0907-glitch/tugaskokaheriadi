@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes pulse-flow-forward {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-flow-reverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 36;
+  }
+}
+
+.fiber-flow-down {
+  stroke-dasharray: 8 10;
+  animation: pulse-flow-forward 1.1s linear infinite;
+}
+
+.fiber-flow-up {
+  stroke-dasharray: 6 12;
+  animation: pulse-flow-reverse 1.3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiber-flow-down,
+  .fiber-flow-up {
+    animation: none;
+  }
+}

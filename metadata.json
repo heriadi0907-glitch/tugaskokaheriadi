@@ -1,0 +1,6 @@
+{
+  "name": "OptiSkema FTTH",
+  "description": "Skema interaktif arsitektur jaringan Fiber To The Home (FTTH), simulasi aliran sinyal optik, dan kalkulator optical link budget berbasis standar GPON dan XGS-PON.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
